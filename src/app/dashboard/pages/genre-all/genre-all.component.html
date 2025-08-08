@@ -1,0 +1,36 @@
+@defer {
+<aside
+  class="bg-white rounded-md shadow-md flex flex-row gap-2 justify-items-start px-4 p-6"
+>
+  @for(genre of genreList(); track $index){
+  <article
+    class="box-content w-80 p-4 bg-gray-200 rounded-lg shadow-md flex flex-col justify-items-center p-4"
+  >
+    <h3
+      class="bg-linear-to-r bg-blue-500 to-indigo-500 bg-clip-text text-4xl font-extrabold text-transparent"
+    >
+      {{ genre.name }}
+    </h3>
+    <span class="font-sans italic antialiased">
+      {{ genre.description }}
+    </span>
+  </article>
+  } @empty {
+  <aside class="bg-white rounded-md shadow-md flex justify-items-center">
+    <span class="text-2xl italic font-bold">
+      No se encuentran géneros literarios registrados.
+    </span>
+  </aside>
+  }
+</aside>
+} @placeholder(minimum 500ms){
+<aside>
+  <div class="flex justify-items-center">
+    <article class="w-64 flex-initial">
+      <span class="text-2xl italic font-semibold tracking-normal"
+        >Cargando los géneros literarios...</span
+      >
+    </article>
+  </div>
+</aside>
+}
